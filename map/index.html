@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map of stations</title>
+<meta name="robots" content="noindex">
+<script>
+  // Old and short links: /map/#stop=<stop>&line=<line> or /map/#line=<line> open the map inside the site.
+  var h = new URLSearchParams(location.hash.replace(/^#/, ""));
+  var q = new URLSearchParams();
+  if (h.get("line")) q.set("line", h.get("line"));
+  if (h.get("stop")) q.set("stop", h.get("stop"));
+  var s = q.toString();
+  location.replace("../#/map" + (s ? "?" + s : ""));
+</script>
+</head>
+<body><p><a href="../#/map">Open the map</a></p></body>
+</html>
